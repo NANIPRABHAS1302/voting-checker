@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you reference or build upon Smart Voting Assistant, please cite it as below."
+type: software
+title: "Smart Voting Assistant (India)"
+abstract: "Multilingual Indian voter eligibility checker, Leaflet geolocation map, locale-aware voice input, and serverless AI/fallback Election Commission of India (ECI) guidance portal."
+authors:
+  - given-names: "Lakshmi Narasimha Reddy"
+    family-names: "Pyadhindi"
+repository-code: "https://github.com/NANIPRABHAS1302/voting-checker"
+url: "https://voting-checker.vercel.app"
+license: MIT
+version: "2.0.0"
+date-released: "2026-12-01"
+keywords:
+  - civic-tech
+  - india
+  - eci
+  - voting-eligibility
+  - multilingual
+  - serverless
+  - vercel
