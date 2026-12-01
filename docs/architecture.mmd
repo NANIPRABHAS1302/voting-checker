@@ -1,0 +1,30 @@
+flowchart LR
+    subgraph L1["1. CLIENT & INPUT"]
+        UI["Multilingual Web UI (public/index.html, style.css, script.js)"]
+        ENG["Eligibility & Map Engine (ECI Rules, Web Speech API, Leaflet + OSM)"]
+    end
+
+    subgraph L2["2. EDGE & ROUTING"]
+        EDGE["Vercel Edge / Express Server (vercel.json, server.js)"]
+        HEALTH["Health Probe (api/health.js — GET /health)"]
+    end
+
+    subgraph L3["3. AI & FALLBACK ENGINE"]
+        CHAT["Serverless Chat Handler (api/chat.js — POST/GET /api/chat + gpt-4o-mini)"]
+        FALLBACK["Multilingual ECI Fallback (api/chat.js — 6-Language Built-in Rules)"]
+    end
+
+    subgraph L4["4. VERIFICATION & SAFETY"]
+        DOM["DOM-Safe Renderer (textContent / Zero innerHTML XSS Gate)"]
+        GATE["ECI Verification Gate (electoralsearch.eci.gov.in & voters.eci.gov.in)"]
+    end
+
+    UI -->|"POST /api/chat { message, lang }"| EDGE
+    EDGE -.->|"Static public/* bundle"| UI
+    EDGE -->|"GET /health"| HEALTH
+    EDGE -->|"/api/chat route"| CHAT
+    CHAT -.->|"No OPENAI_API_KEY / Timeout / Error"| FALLBACK
+    CHAT -->|"Verified AI JSON reply"| DOM
+    FALLBACK -->|"Verified ECI fallback reply"| DOM
+    FALLBACK -->|"Official ECI links & 1950"| GATE
+    ENG -->|"ECI readiness & geo status"| GATE

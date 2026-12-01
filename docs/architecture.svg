@@ -1,0 +1,357 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="680" viewBox="0 0 1320 680" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">Smart Voting Assistant — Multilingual ECI Civic Architecture</title>
+  <desc id="svgDesc">Four-layer swimlane architecture showing Client and Input, Edge and Routing, AI and Fallback Engine, and Verification and Safety for Smart Voting Assistant.</desc>
+
+  <defs>
+    <linearGradient id="topAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff9933"/>
+      <stop offset="32%" stop-color="#38bdf8"/>
+      <stop offset="68%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+
+    <radialGradient id="bgGlowLeft" cx="15%" cy="15%" r="45%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="bgGlowRight" cx="88%" cy="85%" r="45%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="cardGlowCyan" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#38bdf8" flood-opacity="0.16"/>
+    </filter>
+    <filter id="cardGlowPurple" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#a855f7" flood-opacity="0.16"/>
+    </filter>
+    <filter id="cardGlowAmber" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#f59e0b" flood-opacity="0.16"/>
+    </filter>
+    <filter id="cardGlowGreen" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#22c55e" flood-opacity="0.16"/>
+    </filter>
+
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f85149"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3fb950"/>
+    </marker>
+
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .flow-blue {
+        stroke: #38bdf8;
+        stroke-width: 2.2;
+        stroke-dasharray: 6 5;
+        fill: none;
+        animation: dashMove 1.6s linear infinite;
+      }
+      .flow-red {
+        stroke: #f85149;
+        stroke-width: 2.2;
+        stroke-dasharray: 5 4;
+        fill: none;
+        animation: dashMove 1.4s linear infinite;
+      }
+      .flow-green {
+        stroke: #3fb950;
+        stroke-width: 2.2;
+        stroke-dasharray: 6 5;
+        fill: none;
+        animation: dashMove 1.6s linear infinite;
+      }
+      .pulse-dot {
+        animation: pulseGlow 2.4s ease-in-out infinite;
+      }
+      @keyframes dashMove {
+        from { stroke-dashoffset: 22; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.45; }
+      }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1320" height="680" rx="16" fill="#0d1117"/>
+  <rect x="0" y="0" width="1320" height="680" rx="16" fill="url(#bgGlowLeft)"/>
+  <rect x="0" y="0" width="1320" height="680" rx="16" fill="url(#bgGlowRight)"/>
+  <rect x="1" y="1" width="1318" height="678" rx="15" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Top Accent Gradient Bar -->
+  <rect x="16" y="1" width="1288" height="5" rx="2.5" fill="url(#topAccent)"/>
+
+  <!-- Header -->
+  <text x="40" y="46" class="font-sans" font-size="22" font-weight="700" fill="#f0f6fc">
+    Smart Voting Assistant — Multilingual ECI Civic Architecture
+  </text>
+  <text x="40" y="70" class="font-sans" font-size="13" fill="#8b949e">
+    6 Indian Languages · Leaflet Geolocation · Serverless /api/chat · XSS-Safe UI
+  </text>
+
+  <!-- Live Status Pill -->
+  <g transform="translate(1032, 30)">
+    <rect x="0" y="0" width="248" height="32" rx="16" fill="#161b22" stroke="#238636" stroke-width="1.2"/>
+    <circle cx="18" cy="16" r="4.5" fill="#3fb950" class="pulse-dot">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="32" y="20" class="font-mono" font-size="11.5" font-weight="600" fill="#7ee787">
+      LIVE · VERCEL + EXPRESS PARITY
+    </text>
+  </g>
+
+  <!-- ==================== LANE 1: CLIENT & INPUT ==================== -->
+  <g id="lane-1">
+    <rect x="40" y="96" width="292" height="502" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+    <circle cx="62" cy="122" r="5" fill="#38bdf8" class="pulse-dot"/>
+    <text x="76" y="126" class="font-mono" font-size="12" font-weight="700" letter-spacing="1.1" fill="#38bdf8">
+      1 · CLIENT &amp; INPUT
+    </text>
+    <line x1="56" y1="140" x2="316" y2="140" stroke="#21262d" stroke-width="1"/>
+
+    <!-- Card 1A: Multilingual Web UI -->
+    <g filter="url(#cardGlowCyan)">
+      <rect x="56" y="156" width="260" height="190" rx="12" fill="#0d1117" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.3"/>
+    </g>
+    <text x="72" y="182" class="font-sans" font-size="15" font-weight="700" fill="#f0f6fc">Multilingual Web UI</text>
+    <!-- File Pills -->
+    <rect x="72" y="194" width="108" height="20" rx="10" fill="#1c2d3e" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="82" y="208" class="font-mono" font-size="10" fill="#7dd3fc">public/index.html</text>
+    <rect x="186" y="194" width="60" height="20" rx="10" fill="#1c2d3e" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="195" y="208" class="font-mono" font-size="10" fill="#7dd3fc">style.css</text>
+    <rect x="252" y="194" width="54" height="20" rx="10" fill="#1c2d3e" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="259" y="208" class="font-mono" font-size="10" fill="#7dd3fc">script.js</text>
+    <!-- Details -->
+    <text x="72" y="238" class="font-sans" font-size="12" fill="#c9d1d9">• 6 Indian languages (en/te/kn/ta/ml/hi)</text>
+    <text x="72" y="260" class="font-sans" font-size="12" fill="#c9d1d9">• Persistent Dark/Light theme + ARIA</text>
+    <text x="72" y="282" class="font-sans" font-size="12" fill="#c9d1d9">• Quick-prompt chips &amp; Enter-to-send</text>
+    <text x="72" y="304" class="font-sans" font-size="12" fill="#c9d1d9">• Zero inline CSS/JS (modular static)</text>
+    <text x="72" y="330" class="font-mono" font-size="10.5" fill="#8b949e">OUT: POST /api/chat { message, lang }</text>
+
+    <!-- Card 1B: Eligibility & Map Engine -->
+    <g filter="url(#cardGlowCyan)">
+      <rect x="56" y="370" width="260" height="206" rx="12" fill="#0d1117" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.3"/>
+    </g>
+    <text x="72" y="396" class="font-sans" font-size="15" font-weight="700" fill="#f0f6fc">Eligibility &amp; Map Engine</text>
+    <!-- File Pills -->
+    <rect x="72" y="408" width="98" height="20" rx="10" fill="#1c2d3e" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="82" y="422" class="font-mono" font-size="10" fill="#7dd3fc">Web Speech API</text>
+    <rect x="176" y="408" width="102" height="20" rx="10" fill="#1c2d3e" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="186" y="422" class="font-mono" font-size="10" fill="#7dd3fc">Leaflet 1.9 + OSM</text>
+    <!-- Details -->
+    <text x="72" y="452" class="font-sans" font-size="12" fill="#c9d1d9">• ECI rules: Age 18+ · Roll · Photo ID</text>
+    <text x="72" y="474" class="font-sans" font-size="12" fill="#c9d1d9">• Aadhaar explicitly marked optional</text>
+    <text x="72" y="496" class="font-sans" font-size="12" fill="#c9d1d9">• Dynamic *-IN voice recognition</text>
+    <text x="72" y="518" class="font-sans" font-size="12" fill="#c9d1d9">• Single-marker geo pin (zoom 15)</text>
+    <text x="72" y="546" class="font-mono" font-size="10.5" fill="#8b949e">VALIDATE: age ∈ [1..120], geo errors</text>
+  </g>
+
+  <!-- ==================== LANE 2: EDGE & ROUTING ==================== -->
+  <g id="lane-2">
+    <rect x="356" y="96" width="292" height="502" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+    <circle cx="378" cy="122" r="5" fill="#a855f7" class="pulse-dot"/>
+    <text x="392" y="126" class="font-mono" font-size="12" font-weight="700" letter-spacing="1.1" fill="#c084fc">
+      2 · EDGE &amp; ROUTING
+    </text>
+    <line x1="372" y1="140" x2="632" y2="140" stroke="#21262d" stroke-width="1"/>
+
+    <!-- Card 2A: Vercel Edge / Express Server -->
+    <g filter="url(#cardGlowPurple)">
+      <rect x="372" y="156" width="260" height="214" rx="12" fill="#0d1117" stroke="#a855f7" stroke-opacity="0.6" stroke-width="1.3"/>
+    </g>
+    <text x="388" y="182" class="font-sans" font-size="15" font-weight="700" fill="#f0f6fc">Vercel Edge / Express</text>
+    <!-- File Pills -->
+    <rect x="388" y="194" width="84" height="20" rx="10" fill="#2b1d3d" stroke="#a855f7" stroke-opacity="0.5"/>
+    <text x="399" y="208" class="font-mono" font-size="10" fill="#d8b4fe">vercel.json</text>
+    <rect x="478" y="194" width="72" height="20" rx="10" fill="#2b1d3d" stroke="#a855f7" stroke-opacity="0.5"/>
+    <text x="488" y="208" class="font-mono" font-size="10" fill="#d8b4fe">server.js</text>
+    <!-- Details -->
+    <text x="388" y="238" class="font-sans" font-size="12" fill="#c9d1d9">• Serves public/ static bundle ONLY</text>
+    <text x="388" y="260" class="font-sans" font-size="12" fill="#c9d1d9">• Routes /api/* serverless functions</text>
+    <text x="388" y="282" class="font-sans" font-size="12" fill="#c9d1d9">• Blocks backend source files (404)</text>
+    <text x="388" y="304" class="font-sans" font-size="12" fill="#c9d1d9">• Security headers + 16kb JSON guard</text>
+    <text x="388" y="326" class="font-sans" font-size="12" fill="#c9d1d9">• X-Powered-By disabled</text>
+    <text x="388" y="352" class="font-mono" font-size="10.5" fill="#8b949e">DENY · nosniff · strict-origin</text>
+
+    <!-- Card 2B: Health & Readiness Endpoint -->
+    <g filter="url(#cardGlowPurple)">
+      <rect x="372" y="406" width="260" height="170" rx="12" fill="#0d1117" stroke="#a855f7" stroke-opacity="0.6" stroke-width="1.3"/>
+    </g>
+    <text x="388" y="432" class="font-sans" font-size="15" font-weight="700" fill="#f0f6fc">Health &amp; Readiness Probe</text>
+    <!-- File Pills -->
+    <rect x="388" y="444" width="92" height="20" rx="10" fill="#2b1d3d" stroke="#a855f7" stroke-opacity="0.5"/>
+    <text x="398" y="458" class="font-mono" font-size="10" fill="#d8b4fe">api/health.js</text>
+    <rect x="486" y="444" width="84" height="20" rx="10" fill="#2b1d3d" stroke="#a855f7" stroke-opacity="0.5"/>
+    <text x="496" y="458" class="font-mono" font-size="10" fill="#d8b4fe">GET /health</text>
+    <!-- Details -->
+    <text x="388" y="488" class="font-sans" font-size="12" fill="#c9d1d9">• Rewritten /health → /api/health</text>
+    <text x="388" y="510" class="font-sans" font-size="12" fill="#c9d1d9">• Reports status + aiConfigured flag</text>
+    <text x="388" y="532" class="font-sans" font-size="12" fill="#c9d1d9">• Cache-Control: no-store · 405 guard</text>
+    <text x="388" y="558" class="font-mono" font-size="10.5" fill="#8b949e">200 OK { status: "ok", timestamp }</text>
+  </g>
+
+  <!-- ==================== LANE 3: AI & FALLBACK ENGINE ==================== -->
+  <g id="lane-3">
+    <rect x="672" y="96" width="292" height="502" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+    <circle cx="694" cy="122" r="5" fill="#f59e0b" class="pulse-dot"/>
+    <text x="708" y="126" class="font-mono" font-size="12" font-weight="700" letter-spacing="1.1" fill="#fbbf24">
+      3 · AI &amp; FALLBACK ENGINE
+    </text>
+    <line x1="688" y1="140" x2="948" y2="140" stroke="#21262d" stroke-width="1"/>
+
+    <!-- Card 3A: Serverless Chat Handler -->
+    <g filter="url(#cardGlowAmber)">
+      <rect x="688" y="156" width="260" height="202" rx="12" fill="#0d1117" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1.3"/>
+    </g>
+    <text x="704" y="182" class="font-sans" font-size="15" font-weight="700" fill="#f0f6fc">Serverless Chat Handler</text>
+    <!-- File Pills -->
+    <rect x="704" y="194" width="84" height="20" rx="10" fill="#332511" stroke="#f59e0b" stroke-opacity="0.5"/>
+    <text x="714" y="208" class="font-mono" font-size="10" fill="#fde68a">api/chat.js</text>
+    <rect x="794" y="194" width="90" height="20" rx="10" fill="#332511" stroke="#f59e0b" stroke-opacity="0.5"/>
+    <text x="804" y="208" class="font-mono" font-size="10" fill="#fde68a">gpt-4o-mini</text>
+    <!-- Details -->
+    <text x="704" y="238" class="font-sans" font-size="12" fill="#c9d1d9">• Supports POST &amp; GET /api/chat</text>
+    <text x="704" y="260" class="font-sans" font-size="12" fill="#c9d1d9">• 500-char + method validation</text>
+    <text x="704" y="282" class="font-sans" font-size="12" fill="#c9d1d9">• OpenAI GPT-4o-mini (8s timeout)</text>
+    <text x="704" y="304" class="font-sans" font-size="12" fill="#c9d1d9">• ECI-grounded system prompt</text>
+    <text x="704" y="336" class="font-mono" font-size="10.5" fill="#8b949e">IF OPENAI_API_KEY → source:"openai"</text>
+
+    <!-- Card 3B: Multilingual ECI Fallback -->
+    <g filter="url(#cardGlowAmber)">
+      <rect x="688" y="406" width="260" height="170" rx="12" fill="#0d1117" stroke="#f85149" stroke-opacity="0.7" stroke-width="1.3"/>
+    </g>
+    <text x="704" y="432" class="font-sans" font-size="15" font-weight="700" fill="#f0f6fc">Multilingual ECI Fallback</text>
+    <!-- File Pills -->
+    <rect x="704" y="444" width="84" height="20" rx="10" fill="#3b181b" stroke="#f85149" stroke-opacity="0.55"/>
+    <text x="714" y="458" class="font-mono" font-size="10" fill="#fca5a5">api/chat.js</text>
+    <rect x="794" y="444" width="102" height="20" rx="10" fill="#3b181b" stroke="#f85149" stroke-opacity="0.55"/>
+    <text x="804" y="458" class="font-mono" font-size="10" fill="#fca5a5">Zero-Downtime</text>
+    <!-- Details -->
+    <text x="704" y="488" class="font-sans" font-size="12" fill="#c9d1d9">• Fires on no key, error, or timeout</text>
+    <text x="704" y="510" class="font-sans" font-size="12" fill="#c9d1d9">• 6-lang rules: Age, IDs, Form 6/8/6A</text>
+    <text x="704" y="532" class="font-sans" font-size="12" fill="#c9d1d9">• Polling booth (1950) &amp; EVM/VVPAT</text>
+    <text x="704" y="558" class="font-mono" font-size="10.5" fill="#fca5a5">ALWAYS 200 OK · source:"fallback"</text>
+  </g>
+
+  <!-- ==================== LANE 4: VERIFICATION & SAFETY ==================== -->
+  <g id="lane-4">
+    <rect x="988" y="96" width="292" height="502" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+    <circle cx="1010" cy="122" r="5" fill="#22c55e" class="pulse-dot"/>
+    <text x="1024" y="126" class="font-mono" font-size="12" font-weight="700" letter-spacing="1.1" fill="#4ade80">
+      4 · VERIFICATION &amp; SAFETY
+    </text>
+    <line x1="1004" y1="140" x2="1264" y2="140" stroke="#21262d" stroke-width="1"/>
+
+    <!-- Card 4A: DOM-Safe Renderer -->
+    <g filter="url(#cardGlowGreen)">
+      <rect x="1004" y="156" width="260" height="202" rx="12" fill="#0d1117" stroke="#22c55e" stroke-opacity="0.6" stroke-width="1.3"/>
+    </g>
+    <text x="1020" y="182" class="font-sans" font-size="15" font-weight="700" fill="#f0f6fc">DOM-Safe Renderer</text>
+    <!-- File Pills -->
+    <rect x="1020" y="194" width="84" height="20" rx="10" fill="#122e1d" stroke="#22c55e" stroke-opacity="0.5"/>
+    <text x="1030" y="208" class="font-mono" font-size="10" fill="#86efac">textContent</text>
+    <rect x="1110" y="194" width="102" height="20" rx="10" fill="#122e1d" stroke="#22c55e" stroke-opacity="0.5"/>
+    <text x="1120" y="208" class="font-mono" font-size="10" fill="#86efac">Zero innerHTML</text>
+    <!-- Details -->
+    <text x="1020" y="238" class="font-sans" font-size="12" fill="#c9d1d9">• Strict DOM node chat rendering</text>
+    <text x="1020" y="260" class="font-sans" font-size="12" fill="#c9d1d9">• Eliminates reflected/stored XSS</text>
+    <text x="1020" y="282" class="font-sans" font-size="12" fill="#c9d1d9">• Source tags: AI / ECI / Offline</text>
+    <text x="1020" y="304" class="font-sans" font-size="12" fill="#c9d1d9">• aria-live="polite" screen updates</text>
+    <text x="1020" y="336" class="font-mono" font-size="10.5" fill="#86efac">VERIFIED · XSS-FREE UI OUTPUT</text>
+
+    <!-- Card 4B: ECI Verification Gate -->
+    <g filter="url(#cardGlowGreen)">
+      <rect x="1004" y="406" width="260" height="170" rx="12" fill="#0d1117" stroke="#22c55e" stroke-opacity="0.6" stroke-width="1.3"/>
+    </g>
+    <text x="1020" y="432" class="font-sans" font-size="15" font-weight="700" fill="#f0f6fc">ECI Verification Gate</text>
+    <!-- File Pills -->
+    <rect x="1020" y="444" width="174" height="20" rx="10" fill="#122e1d" stroke="#22c55e" stroke-opacity="0.5"/>
+    <text x="1030" y="458" class="font-mono" font-size="10" fill="#86efac">electoralsearch.eci.gov.in</text>
+    <!-- Details -->
+    <text x="1020" y="488" class="font-sans" font-size="12" fill="#c9d1d9">• Official ECI booth &amp; roll lookup ↗</text>
+    <text x="1020" y="510" class="font-sans" font-size="12" fill="#c9d1d9">• voters.eci.gov.in Form 6 / 8 link ↗</text>
+    <text x="1020" y="532" class="font-sans" font-size="12" fill="#c9d1d9">• Safe geo &amp; speech error fallbacks</text>
+    <text x="1020" y="558" class="font-mono" font-size="10.5" fill="#86efac">rel="noopener noreferrer" · 1950</text>
+  </g>
+
+  <!-- ==================== ANIMATED CONNECTORS ==================== -->
+  <!-- 1A -> 2A (Data Flow Blue) -->
+  <path d="M 316 226 L 370 226" class="flow-blue" marker-end="url(#arrowBlue)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.6s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- 2A -> 1A (Verified Static Serve Green) -->
+  <path d="M 372 268 L 318 268" class="flow-green" marker-end="url(#arrowGreen)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.6s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- 2A -> 2B (Health Route Blue) -->
+  <path d="M 502 370 L 502 404" class="flow-blue" marker-end="url(#arrowBlue)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.6s" repeatCount="indefinite"/>
+  </path>
+  <rect x="510" y="378" width="60" height="18" rx="9" fill="#0d1117" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="519" y="391" class="font-mono" font-size="9.5" fill="#7dd3fc">/health</text>
+
+  <!-- 2A -> 3A (API Chat Route Blue) -->
+  <path d="M 632 246 L 686 246" class="flow-blue" marker-end="url(#arrowBlue)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.6s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- 3A -> 3B (Fallback / Risk Branch Red) -->
+  <path d="M 818 358 L 818 404" class="flow-red" marker-end="url(#arrowRed)">
+    <animate attributeName="stroke-dashoffset" from="18" to="0" dur="1.3s" repeatCount="indefinite"/>
+  </path>
+  <rect x="826" y="372" width="112" height="18" rx="9" fill="#0d1117" stroke="#f85149" stroke-opacity="0.7"/>
+  <text x="834" y="385" class="font-mono" font-size="9.5" fill="#fca5a5">No Key / Timeout</text>
+
+  <!-- 3A -> 4A (Verified AI Output Green) -->
+  <path d="M 948 246 L 1002 246" class="flow-green" marker-end="url(#arrowGreen)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.6s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- 3B -> 4A (Fallback Verified Reply Green, routed cleanly in gutter 3) -->
+  <path d="M 948 456 L 976 456 L 976 300 L 1002 300" class="flow-green" marker-end="url(#arrowGreen)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.6s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- 3B -> 4B (ECI Portal Reference Green) -->
+  <path d="M 948 498 L 1002 498" class="flow-green" marker-end="url(#arrowGreen)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.6s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- 1B -> 4B Bottom Verified Civic Bus (routed below cards) -->
+  <path d="M 186 576 L 186 588 L 1134 588 L 1134 578" class="flow-green" marker-end="url(#arrowGreen)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="2.0s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- ==================== BOTTOM LEGEND BAR ==================== -->
+  <g transform="translate(40, 616)">
+    <rect x="0" y="0" width="1240" height="44" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+
+    <!-- Legend Item 1: Data Flow -->
+    <line x1="22" y1="22" x2="58" y2="22" class="flow-blue"/>
+    <text x="68" y="26" class="font-sans" font-size="12" font-weight="600" fill="#c9d1d9">Data Flow</text>
+
+    <!-- Legend Item 2: Risk / Alert Branch -->
+    <line x1="162" y1="22" x2="198" y2="22" class="flow-red"/>
+    <text x="208" y="26" class="font-sans" font-size="12" font-weight="600" fill="#c9d1d9">Risk / Alert Branch</text>
+
+    <!-- Legend Item 3: Verified Output -->
+    <line x1="358" y1="22" x2="394" y2="22" class="flow-green"/>
+    <text x="404" y="26" class="font-sans" font-size="12" font-weight="600" fill="#c9d1d9">Verified Output</text>
+
+    <!-- Right Provenance Label -->
+    <text x="1220" y="26" text-anchor="end" class="font-mono" font-size="11" fill="#8b949e">
+      Pure CSS/SMIL SVG · Auto-generated from architecture.json
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,132 @@
+{
+  "project": "voting-checker",
+  "title": "Smart Voting Assistant — Multilingual ECI Civic Architecture",
+  "subtitle": "6 Indian Languages · Leaflet Geolocation · Serverless /api/chat · XSS-Safe UI",
+  "version": "2.0.0",
+  "liveUrl": "https://voting-checker.vercel.app",
+  "theme": {
+    "mode": "dark",
+    "canvas": "#0d1117",
+    "surface": "#161b22",
+    "border": "#30363d",
+    "dataFlow": "#38bdf8",
+    "riskBranch": "#f85149",
+    "verifiedOutput": "#3fb950"
+  },
+  "layers": [
+    {
+      "id": "client_input",
+      "index": 1,
+      "name": "CLIENT & INPUT",
+      "accent": "#38bdf8",
+      "components": [
+        {
+          "id": "multilingual_ui",
+          "name": "Multilingual Web UI",
+          "files": ["public/index.html", "public/style.css", "public/script.js"],
+          "summary": "6-language interface (en, te, kn, ta, ml, hi), persistent dark/light mode, quick-prompt chips, and accessible Enter-to-send chat form.",
+          "input": "User language selection, theme toggle, text prompt (1–500 chars)",
+          "output": "Localized DOM state + POST /api/chat JSON payload { message, lang }",
+          "failureFallback": "localStorage errors ignored safely; unknown lang defaults to en; offline network failure switches to local multilingual ECI fallback."
+        },
+        {
+          "id": "eligibility_map",
+          "name": "Eligibility & Map Engine",
+          "files": ["public/script.js"],
+          "summary": "ECI-accurate eligibility rules (age >= 18, Electoral Roll, valid ECI Photo ID, Aadhaar optional), locale-aware Web Speech API (*-IN), and single-marker Leaflet + OSM map.",
+          "input": "Numeric age (1–120), voice transcript, checkboxes, browser Geolocation coords",
+          "output": "3-point ECI readiness score, missing-criteria report, single Leaflet marker at zoom 15",
+          "failureFallback": "Invalid/out-of-range age warns without crash; unsupported SpeechRecognition shows manual-entry hint; denied/timeout geolocation displays ECI portal fallback."
+        }
+      ]
+    },
+    {
+      "id": "edge_routing",
+      "index": 2,
+      "name": "EDGE & ROUTING",
+      "accent": "#a855f7",
+      "components": [
+        {
+          "id": "edge_server",
+          "name": "Vercel Edge / Express Server",
+          "files": ["vercel.json", "server.js"],
+          "summary": "Serves exclusively public/ static assets, routes /api/* serverless functions and /health, enforces security headers, and blocks backend file exposure.",
+          "input": "Incoming HTTP/HTTPS requests (GET /, GET /health, POST|GET /api/chat)",
+          "output": "Static public/* assets or routed API execution with hardened security headers",
+          "failureFallback": "Requests to backend files (e.g. /server.js) or unknown /api/* routes return HTTP 404; oversized JSON (>16kb) rejected."
+        },
+        {
+          "id": "health_probe",
+          "name": "Health & Readiness Endpoint",
+          "files": ["api/health.js", "server.js"],
+          "summary": "Uniform liveness check across Vercel Serverless and local/Cloud Run Express runtimes.",
+          "input": "GET or HEAD /health",
+          "output": "200 OK JSON { status: 'ok', service, aiConfigured, timestamp }",
+          "failureFallback": "Non-GET/HEAD methods return 405 Method Not Allowed with Cache-Control: no-store."
+        }
+      ]
+    },
+    {
+      "id": "ai_fallback",
+      "index": 3,
+      "name": "AI & FALLBACK ENGINE",
+      "accent": "#f59e0b",
+      "components": [
+        {
+          "id": "chat_handler",
+          "name": "Serverless Chat Handler",
+          "files": ["api/chat.js"],
+          "summary": "Validates POST/GET /api/chat requests, enforces 500-char limit and 8s upstream timeout, and invokes OpenAI gpt-4o-mini with ECI system grounding.",
+          "input": "POST JSON { message, lang } or GET ?message=...&lang=...",
+          "output": "200 OK JSON { reply, source: 'openai', lang }",
+          "failureFallback": "Empty/oversized payloads return 400; unsupported HTTP methods return 405; missing OPENAI_API_KEY, non-2xx API response, or 8s AbortController timeout routes to ECI Fallback."
+        },
+        {
+          "id": "eci_fallback",
+          "name": "Multilingual ECI Fallback",
+          "files": ["api/chat.js"],
+          "summary": "Zero-downtime built-in Indian voting knowledge engine across 6 languages covering age, accepted IDs, Form 6/8, booth lookup (1950), EVM/VVPAT, and NRI Form 6A.",
+          "input": "Sanitized message string + validated language code (en/te/kn/ta/ml/hi)",
+          "output": "200 OK JSON { reply, source: 'fallback', lang }",
+          "failureFallback": "Unmatched topics return a localized guided menu of supported ECI subjects so production chat never returns 500."
+        }
+      ]
+    },
+    {
+      "id": "verification_safety",
+      "index": 4,
+      "name": "VERIFICATION & SAFETY",
+      "accent": "#22c55e",
+      "components": [
+        {
+          "id": "dom_safe_renderer",
+          "name": "DOM-Safe Renderer",
+          "files": ["public/script.js"],
+          "summary": "Renders every chat bubble and status banner exclusively via document.createElement and textContent (zero innerHTML), eliminating stored/reflected XSS.",
+          "input": "API JSON { reply, source, lang } or offline fallback string",
+          "output": "Escaped DOM nodes in aria-live='polite' chat log with source badge (AI / ECI Guide / Offline Guide)",
+          "failureFallback": "Malformed JSON or network drop renders client-side offline ECI guidance safely without throwing unhandled promise rejections."
+        },
+        {
+          "id": "eci_gate",
+          "name": "ECI Verification Gate",
+          "files": ["public/index.html", "public/script.js"],
+          "summary": "Provides verified outbound links to official ECI portals (electoralsearch.eci.gov.in, voters.eci.gov.in) with rel='noopener noreferrer' and helpline 1950 guidance.",
+          "input": "Eligibility check result and geolocation status",
+          "output": "Actionable next steps, official ECI lookup/registration links, and accessible error banners",
+          "failureFallback": "If Leaflet CDN or browser geolocation is unavailable, users retain full access to official ECI electoral search and Form 6/8 portals."
+        }
+      ]
+    }
+  ],
+  "connections": [
+    { "from": "multilingual_ui", "to": "edge_server", "type": "data", "label": "POST /api/chat" },
+    { "from": "edge_server", "to": "multilingual_ui", "type": "verified", "label": "public/* bundle" },
+    { "from": "edge_server", "to": "health_probe", "type": "data", "label": "GET /health" },
+    { "from": "edge_server", "to": "chat_handler", "type": "data", "label": "/api/chat route" },
+    { "from": "chat_handler", "to": "eci_fallback", "type": "fallback", "label": "No Key / Timeout / Error" },
+    { "from": "chat_handler", "to": "dom_safe_renderer", "type": "verified", "label": "AI JSON reply" },
+    { "from": "eci_fallback", "to": "dom_safe_renderer", "type": "verified", "label": "ECI JSON reply" },
+    { "from": "eligibility_map", "to": "eci_gate", "type": "verified", "label": "Eligibility & Geo status" }
+  ]
+}
