@@ -1,0 +1,12 @@
+node_modules
+.git
+.github
+.vercel
+tests
+docs
+.env
+.env.*
+*.log
+README.md
+CONTRIBUTING.md
+CITATION.cff
