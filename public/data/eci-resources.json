@@ -1,0 +1,65 @@
+{
+  "authority": "Election Commission of India (ECI)",
+  "lastVerified": "2026-12-01",
+  "helpline": {
+    "number": "1950",
+    "tollFree": true,
+    "description": "National Voter Service Portal toll-free helpline (prefix STD code if required)."
+  },
+  "eligibilityRules": {
+    "minimumAge": 18,
+    "qualifyingDates": ["01-01", "04-01", "07-01", "10-01"],
+    "electoralRollRequired": true,
+    "aadhaarMandatory": false,
+    "acceptedPhotoIds": [
+      "Electors Photo Identity Card (EPIC / Voter ID)",
+      "Passport",
+      "Driving Licence",
+      "PAN Card",
+      "Aadhaar Card (Optional)",
+      "Service Identity Card (Central/State Govt/PSU)",
+      "Passbook with photograph issued by Bank/Post Office",
+      "MGNREGA Job Card",
+      "Health Insurance Smart Card issued by Ministry of Labour",
+      "Pension document with photograph"
+    ]
+  },
+  "resources": [
+    {
+      "id": "form-6",
+      "title": "Form 6 — New Voter Registration",
+      "category": "registration",
+      "url": "https://voters.eci.gov.in/",
+      "description": "Application for inclusion of name in the Electoral Roll for first-time Indian voters aged 18 or above."
+    },
+    {
+      "id": "form-8",
+      "title": "Form 8 — Correction or Constituency Transfer",
+      "category": "update",
+      "url": "https://voters.eci.gov.in/",
+      "description": "Application for shifting residence, correcting electoral roll entries, or replacing a damaged/lost EPIC card."
+    },
+    {
+      "id": "electoral-search",
+      "title": "Official Electoral Roll & Polling Station Search",
+      "category": "lookup",
+      "url": "https://electoralsearch.eci.gov.in/",
+      "description": "Verify your name in the Electoral Roll and locate your official polling station by EPIC number, details, or mobile."
+    },
+    {
+      "id": "voters-portal",
+      "title": "ECI Voters' Service Portal",
+      "category": "portal",
+      "url": "https://voters.eci.gov.in/",
+      "description": "Central Election Commission of India portal for Form 6, Form 6A (NRI), Form 8, e-EPIC download, and application tracking."
+    },
+    {
+      "id": "helpline-1950",
+      "title": "National Voter Helpline (1950)",
+      "category": "support",
+      "phone": "1950",
+      "url": "https://voters.eci.gov.in/",
+      "description": "24x7 toll-free Election Commission of India voter assistance helpline."
+    }
+  ]
+}

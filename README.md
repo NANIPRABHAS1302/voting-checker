@@ -133,24 +133,40 @@ sequenceDiagram
 
 ```text
 voting-checker/
+├── .github/
+│   ├── workflows/
+│   │   └── ci.yml                 # GitHub Actions CI (Node 20, npm ci, syntax check, npm test)
+│   ├── ISSUE_TEMPLATE/
+│   │   └── bug_report.md          # Structured bug report template
+│   └── PULL_REQUEST_TEMPLATE.md   # Pull request verification checklist
 ├── api/
-│   ├── chat.js              # Vercel Serverless & Express handler for /api/chat (OpenAI + ECI fallback)
-│   └── health.js            # Serverless health check handler for /health
+│   ├── chat.js                    # Vercel Serverless & Express handler for /api/chat (OpenAI + ECI fallback)
+│   └── health.js                  # Serverless health check handler for /health
 ├── docs/
-│   ├── architecture.json    # Structured 4-layer architecture, contracts & failure-mode spec
-│   ├── architecture.svg     # Pure CSS/SMIL dark-mode swimlane architecture diagram
-│   └── architecture.mmd     # Horizontal Mermaid flowchart mirroring the 4 swimlanes
+│   ├── architecture.json          # Structured 4-layer architecture, contracts & failure-mode spec
+│   ├── architecture.svg           # Pure CSS/SMIL dark-mode swimlane architecture diagram
+│   └── architecture.mmd           # Horizontal Mermaid flowchart mirroring the 4 swimlanes
 ├── public/
-│   ├── index.html           # Semantic, accessible UI shell (no inline CSS/JS)
-│   ├── style.css            # Responsive light/dark theme styling with Indian tricolor accents
-│   └── script.js            # Modular client logic: i18n, ECI checker, voice, Leaflet map, safe chat
-├── server.js                # Local / Cloud Run Express server (serves only public/ + /api/chat + /health)
-├── vercel.json              # Vercel config: serves public/, configures api/*.js & security headers
-├── package.json             # Project metadata & Express dependency
-├── package-lock.json        # Locked dependency tree for reproducible builds
-├── .gitignore               # Excludes node_modules, .env, .vercel, logs, OS files
-├── LICENSE                  # MIT License
-└── README.md                # Project documentation & architecture diagrams
+│   ├── data/
+│   │   └── eci-resources.json     # Structured official ECI forms, portals, IDs & 1950 helpline data
+│   ├── index.html                 # Semantic, accessible UI shell (no inline CSS/JS, PWA manifest link)
+│   ├── manifest.json              # PWA Web App Manifest
+│   ├── style.css                  # Responsive light/dark theme styling with Indian tricolor accents
+│   └── script.js                  # Modular client logic: i18n, ECI checker, voice, Leaflet map, safe chat
+├── tests/
+│   └── api.test.js                # Zero-dependency Node built-in test suite (node:test)
+├── Dockerfile                     # Lightweight node:20-alpine container for Google Cloud Run
+├── .dockerignore                  # Excludes dev/test/git artifacts from container builds
+├── .env.example                   # Sample environment variables (PORT, OPENAI_API_KEY)
+├── server.js                      # Local / Cloud Run Express server (serves only public/ + /api/chat + /health)
+├── vercel.json                    # Vercel config: serves public/, configures api/*.js & security headers
+├── package.json                   # Project metadata, scripts (start, test) & Express dependency
+├── package-lock.json              # Locked dependency tree for reproducible builds
+├── CONTRIBUTING.md                # Local workflow and contribution standards
+├── CITATION.cff                   # Software citation metadata
+├── .gitignore                     # Excludes node_modules, .env, .vercel, logs, OS files
+├── LICENSE                        # MIT License
+└── README.md                      # Project documentation & architecture diagrams
 ```
 
 ---
