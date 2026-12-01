@@ -7,6 +7,12 @@
       "maxDuration": 10
     }
   },
+  "rewrites": [
+    {
+      "source": "/health",
+      "destination": "/api/health"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
