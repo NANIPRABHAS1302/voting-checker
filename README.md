@@ -37,18 +37,60 @@ First-time and regional-language voters in India often face confusion around off
 
 ## System Architecture
 
+![System Architecture](docs/architecture.svg)
+
+<details>
+<summary><strong>Developer Deep-Dive: Data Contracts &amp; Mermaid Spec</strong></summary>
+
+### Component Data Contracts &amp; Failure Modes
+
+| Layer | Component | Input → Output | Failure / Fallback |
+| :--- | :--- | :--- | :--- |
+| **1 · CLIENT & INPUT** | **Multilingual Web UI** (`public/index.html`, `style.css`, `script.js`) | User language (`en`/`te`/`kn`/`ta`/`ml`/`hi`), theme toggle, chat prompt (`1–500` chars) → Localized DOM state + `POST /api/chat` JSON `{ message, lang }` | `localStorage` access errors ignored gracefully; unsupported language defaults to `en`; offline/network failure falls back to client-side multilingual ECI guide. |
+| **1 · CLIENT & INPUT** | **Eligibility & Map Engine** (`public/script.js`, Web Speech API, Leaflet 1.9 + OSM) | Numeric age (`1–120`), spoken voice transcript (`*-IN`), ECI checkboxes (Aadhaar optional), Geolocation coords → 3-point ECI readiness score, missing-criteria breakdown, single Leaflet marker (`zoom 15`) | Invalid/blank age warns without crash; unsupported SpeechRecognition displays manual-entry hint; denied/timeout/unavailable geolocation falls back to official ECI portal links. |
+| **2 · EDGE & ROUTING** | **Vercel Edge / Express Server** (`vercel.json`, `server.js`) | Incoming HTTP/HTTPS traffic (`GET /`, `GET /health`, `POST`/`GET /api/chat`) → Static `public/*` assets or routed API execution with `nosniff` / `DENY` / `strict-origin-when-cross-origin` headers | Requests to backend files (e.g., `/server.js`) or unknown `/api/*` routes return `404`; oversized JSON bodies (`>16kb`) are rejected; `X-Powered-By` disabled. |
+| **2 · EDGE & ROUTING** | **Health & Readiness Probe** (`api/health.js`, `server.js`) | `GET` or `HEAD /health` (rewritten to `/api/health` on Vercel) → `200 OK` JSON `{ status: "ok", service, aiConfigured, timestamp }` with `Cache-Control: no-store` | Non-`GET`/`HEAD` requests return `405 Method Not Allowed`. |
+| **3 · AI & FALLBACK ENGINE** | **Serverless Chat Handler** (`api/chat.js`) | `POST` JSON `{ message, lang }` or `GET ?message=...&lang=...` → `200 OK` JSON `{ reply, source: "openai", lang }` via `gpt-4o-mini` | Empty or `>500`-char messages return `400`; invalid methods return `405`; missing `OPENAI_API_KEY`, upstream non-2xx error, or `8s` `AbortController` timeout routes seamlessly to Multilingual ECI Fallback. |
+| **3 · AI & FALLBACK ENGINE** | **Multilingual ECI Fallback** (`api/chat.js`) | Sanitized message string + validated language code → `200 OK` JSON `{ reply, source: "fallback", lang }` covering age, IDs (Aadhaar optional), Form 6/8/6A, booth lookup (`1950`), and EVM/VVPAT | Unmatched queries return a localized guided menu of ECI topics so production chat never returns `500`. |
+| **4 · VERIFICATION & SAFETY** | **DOM-Safe Renderer** (`public/script.js`) | API JSON `{ reply, source, lang }` or offline fallback text → Escaped DOM nodes (`document.createElement` + `textContent`) in `aria-live="polite"` chat log with `AI` / `ECI Guide` / `Offline Guide` badges | Zero `innerHTML` usage blocks reflected/stored XSS; malformed API responses gracefully render the offline multilingual guide. |
+| **4 · VERIFICATION & SAFETY** | **ECI Verification Gate** (`public/index.html`, `public/script.js`) | Eligibility status + geolocation outcome → Actionable missing-step messages and verified outbound links (`electoralsearch.eci.gov.in`, `voters.eci.gov.in`, helpline `1950`) with `rel="noopener noreferrer"` | Even if Leaflet tiles or browser geolocation fail, users retain direct one-click access to official ECI electoral roll search and Form 6/8 registration portals. |
+
+### Mermaid Specification (`docs/architecture.mmd`)
+
 ```mermaid
 flowchart LR
-    FE["Frontend (HTML/CSS/JS + Leaflet + Web Speech)"] -->|"Static Assets / API Calls"| EDGE["Vercel Edge / Express Server"]
-    EDGE -->|"GET / (public/)"| STATIC["Static Frontend Bundle (public/)"]
-    EDGE -->|"POST / GET /api/chat"| CHAT["/api/chat Serverless Handler"]
-    EDGE -->|"GET /health"| HEALTH["/api/health Endpoint"]
-    CHAT -->|"OPENAI_API_KEY present"| OPENAI["OpenAI GPT-4o-mini API"]
-    CHAT -->|"No key / API timeout / error"| FALLBACK["Built-in Multilingual ECI Knowledge Fallback"]
-    OPENAI -->|"Localized Answer"| CHAT
-    FALLBACK -->|"Localized Answer"| CHAT
-    CHAT -->|"JSON { reply, source, lang }"| FE
+    subgraph L1["1. CLIENT & INPUT"]
+        UI["Multilingual Web UI (public/index.html, style.css, script.js)"]
+        ENG["Eligibility & Map Engine (ECI Rules, Web Speech API, Leaflet + OSM)"]
+    end
+
+    subgraph L2["2. EDGE & ROUTING"]
+        EDGE["Vercel Edge / Express Server (vercel.json, server.js)"]
+        HEALTH["Health Probe (api/health.js — GET /health)"]
+    end
+
+    subgraph L3["3. AI & FALLBACK ENGINE"]
+        CHAT["Serverless Chat Handler (api/chat.js — POST/GET /api/chat + gpt-4o-mini)"]
+        FALLBACK["Multilingual ECI Fallback (api/chat.js — 6-Language Built-in Rules)"]
+    end
+
+    subgraph L4["4. VERIFICATION & SAFETY"]
+        DOM["DOM-Safe Renderer (textContent / Zero innerHTML XSS Gate)"]
+        GATE["ECI Verification Gate (electoralsearch.eci.gov.in & voters.eci.gov.in)"]
+    end
+
+    UI -->|"POST /api/chat { message, lang }"| EDGE
+    EDGE -.->|"Static public/* bundle"| UI
+    EDGE -->|"GET /health"| HEALTH
+    EDGE -->|"/api/chat route"| CHAT
+    CHAT -.->|"No OPENAI_API_KEY / Timeout / Error"| FALLBACK
+    CHAT -->|"Verified AI JSON reply"| DOM
+    FALLBACK -->|"Verified ECI fallback reply"| DOM
+    FALLBACK -->|"Official ECI links & 1950"| GATE
+    ENG -->|"ECI readiness & geo status"| GATE
 ```
+
+</details>
 
 ---
 
@@ -92,18 +134,23 @@ sequenceDiagram
 ```text
 voting-checker/
 ├── api/
-│   ├── chat.js          # Vercel Serverless & Express handler for /api/chat (OpenAI + ECI fallback)
-│   └── health.js        # Serverless health check handler for /health
+│   ├── chat.js              # Vercel Serverless & Express handler for /api/chat (OpenAI + ECI fallback)
+│   └── health.js            # Serverless health check handler for /health
+├── docs/
+│   ├── architecture.json    # Structured 4-layer architecture, contracts & failure-mode spec
+│   ├── architecture.svg     # Pure CSS/SMIL dark-mode swimlane architecture diagram
+│   └── architecture.mmd     # Horizontal Mermaid flowchart mirroring the 4 swimlanes
 ├── public/
-│   ├── index.html       # Semantic, accessible UI shell (no inline CSS/JS)
-│   ├── style.css        # Responsive light/dark theme styling with Indian tricolor accents
-│   └── script.js        # Modular client logic: i18n, ECI checker, voice, Leaflet map, safe chat
-├── server.js            # Local / Cloud Run Express server (serves only public/ + /api/chat + /health)
-├── vercel.json          # Vercel config: serves public/, configures api/*.js & security headers
-├── package.json         # Project metadata & Express dependency
-├── .gitignore           # Excludes node_modules, .env, .vercel, logs, OS files
-├── LICENSE              # MIT License
-└── README.md            # Project documentation & architecture diagrams
+│   ├── index.html           # Semantic, accessible UI shell (no inline CSS/JS)
+│   ├── style.css            # Responsive light/dark theme styling with Indian tricolor accents
+│   └── script.js            # Modular client logic: i18n, ECI checker, voice, Leaflet map, safe chat
+├── server.js                # Local / Cloud Run Express server (serves only public/ + /api/chat + /health)
+├── vercel.json              # Vercel config: serves public/, configures api/*.js & security headers
+├── package.json             # Project metadata & Express dependency
+├── package-lock.json        # Locked dependency tree for reproducible builds
+├── .gitignore               # Excludes node_modules, .env, .vercel, logs, OS files
+├── LICENSE                  # MIT License
+└── README.md                # Project documentation & architecture diagrams
 ```
 
 ---
